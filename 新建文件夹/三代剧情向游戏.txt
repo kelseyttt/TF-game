@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>TF三代剧情向游戏</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background: linear-gradient(145deg, #fef9e6 0%, #fff3e0 100%);
+            color: #3a2c24;
+            font-family: system-ui, 'Segoe UI', 'PingFang SC', Roboto, 'Helvetica Neue', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 16px;
+        }
+        .game-container {
+            width: 100%;
+            max-width: 550px;
+            background: rgba(255, 252, 245, 0.96);
+            backdrop-filter: blur(2px);
+            padding: 20px 16px 30px;
+            border-radius: 48px;
+            text-align: center;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 245, 230, 0.9);
+        }
+        h1 {
+            font-size: 1.8rem;
+            color: #c47a44;
+            margin: 0 0 12px 0;
+            font-weight: 600;
+        }
+        .image-area {
+            position: relative;
+            width: 100%;
+            min-height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(250, 240, 225, 0.5);
+            border-radius: 32px;
+            margin: 12px 0;
+            padding: 12px;
+        }
+        #封面 {
+            width: 100%;
+            max-width: 480px;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 28px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border: 2px solid #fffaf0;
+            display: block;
+        }
+        #character {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 24px;
+            display: none;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+            border: 3px solid #ffe2c1;
+            background: #f5e6d3;
+        }
+        #name {
+            font-size: 26px;
+            font-weight: bold;
+            margin: 12px 0;
+            color: #aa6a3a;
+            background: #fff5ea;
+            display: inline-block;
+            padding: 6px 24px;
+            border-radius: 60px;
+        }
+        #story {
+            margin: 16px 0;
+            line-height: 1.6;
+            background: #fffefa;
+            padding: 18px 20px;
+            border-radius: 32px;
+            font-size: 0.95rem;
+            color: #3e2c1f;
+            box-shadow: inset 0 1px 2px #fff0e0, 0 4px 12px rgba(0, 0, 0, 0.03);
+            text-align: left;
+            min-height: 120px;
+        }
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 6px;
+            background: #f5d9b0;
+            color: #4f321a;
+            font-weight: 600;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            touch-action: manipulation;
+            min-width: 110px;
+        }
+        button:active {
+            transform: scale(0.96);
+            background: #ffcd8a;
+        }
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        #status {
+            background: #fff2e6;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin: 8px auto;
+            color: #aa6a3a;
+            font-weight: 500;
+        }
+/* 制作人样式 */
+        .credits {
+            text-align: right;
+            font-size: 0.7rem;
+            color: #bc9a78;
+            margin-top: 15px;
+            padding: 5px 10px 0 10px;
+            border-top: 1px solid rgba(188, 154, 120, 0.2);
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <h1>✨ 羁绊之旅 ✨</h1>
+    <div class="image-area">
+        <img id="封面" src="images/封面.jpg" alt="封面" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20270%22%3E%3Crect%20width%3D%22480%22%20height%3D%22270%22%20fill%3D%22%23f0dbb4%22%2F%3E%3Ctext%20x%3D%22240%22%20y%3D%22135%22%20text-anchor%3D%22middle%22%20fill%3D%22%238a5a2e%22%3E%E5%B0%81%E9%9D%A2%E5%9B%BE%E7%89%87%E6%9C%AA%E6%89%BE%E5%88%B0%3C%2Ftext%3E%3C%2Fsvg%3E'">
+        <img id="character" src="" alt="成员立绘" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20220%20220%22%3E%3Crect%20width%3D%22220%22%20height%3D%22220%22%20fill%3D%22%23f0dbb4%22%2F%3E%3Ctext%20x%3D%22110%22%20y%3D%22120%22%20text-anchor%3D%22middle%22%20fill%3D%22%238a5a2e%22%3E%E5%9B%BE%E7%89%87%E7%BC%BA%E5%A4%B1%3C%2Ftext%3E%3C%2Fsvg%3E'">
+    </div>
+    <p id="status">💖 羁绊值：——</p>
+    <p id="name">???</p>
+    <p id="story">你将随机成为一位TF三代成员，邂逅命运中的伙伴...</p>
+    <div class="buttons" id="buttonArea">
+        <button onclick="startGame()">🎭 开始游戏</button>
+<!-- 制作人标注，右下角，带顶部分割线 -->
+    <div class="credits">
+        🎮 制作人：Kelsey桐
+    </div>
+</div>
+
+<script>
+    // 成员数据库
+    const members = [
+        { name: "朱志鑫", personality: "外冷内热、温柔帅气", image: "images/朱志鑫.jpg", intro: "朱志鑫刚结束舞台彩排，一个人坐在镜子前发呆。", cpPartner: "苏新皓" },
+        { name: "苏新皓", personality: "认真负责，自律严格", image: "images/苏新皓.jpg", intro: "苏新皓正在认真检查所有人的训练视频。", cpPartner: "朱志鑫" },
+        { name: "张极", personality: "直球开朗、气氛担当", image: "images/张极.jpg", intro: "张极正拉着成员们打闹，笑声传遍练习室。", cpPartner: "张泽禹" },
+        { name: "张泽禹", personality: "温柔细腻、会照顾人", image: "images/张泽禹.jpg", intro: "张泽禹轻轻哼唱着新歌，旋律让人放松。", cpPartner: "张极" },
+        { name: "左航", personality: "上蹿下跳，钢铁直男", image: "images/左航.jpg", intro: "左航不知道又在研究什么奇怪的新梗，眼神狡黠。", cpPartner: "邓佳鑫" },
+        { name: "邓佳鑫", personality: "敏感安静、情绪细腻", image: "images/邓佳鑫.jpg", intro: "邓佳鑫戴着耳机坐在窗边，望着远方。", cpPartner: "左航" },
+        { name: "张子墨", personality: "有音乐天赋、内敛专注", image: "images/张子墨.jpg", intro: "张子墨正在默默整理练习室，动作温柔。", cpPartner: "黄朔" },
+        { name: "黄朔", personality: "搞笑幽默，造梗达人", image: "images/黄朔.jpg", intro: "黄朔还在反复练习今天失误的动作，额头有汗。", cpPartner: "张子墨" },
+        { name: "张峻豪", personality: "装逼说唱，爱搞穿搭", image: "images/张峻豪.jpg", intro: "张峻豪刚结束rap训练，拽拽地整理项链。", cpPartner: "穆祉丞" },
+        { name: "穆祉丞", personality: "说话直接，热血冲动", image: "images/穆祉丞.jpg", intro: "穆祉丞抱着零食冲进练习室，满脸兴奋。", cpPartner: "张峻豪" },
+        { name: "余宇涵", personality: "耍小聪明；爱开玩笑", image: "images/余宇涵.jpg", intro: "余宇涵正在帮工作人员搬道具，笑嘻嘻的。", cpPartner: "童禹坤" },
+        { name: "童禹坤", personality: "温暖幽默，善解人意", image: "images/童禹坤.jpg", intro: "童禹坤正在安慰低落的成员，语气温柔。", cpPartner: "余宇涵" }
+    ];
+
+    let relations = {};
+    members.forEach(m => { relations[m.name] = 0; });
+    let player = null, target = null, gameStage = "start";
+    let selectedChoiceMember = null, currentChoiceOption = null, isFromChoice = false;
+
+    // ======================= 抉择事件配置（12人完整版） =======================
+    const choiceEvents = {
+        "朱志鑫": {
+            sceneText: "练习结束后，你发现苏新皓还在练舞房抠细节，而张峻豪在休息室喊你去吃夜宵。你会去找谁？",
+            optionA: { member: "苏新皓", desc: "去练舞房找苏新皓", texts: { good: "【深夜陪伴】苏新皓看到你来，疲惫的脸上露出笑意。你们一起练到了凌晨，他轻声说：「有你在，效率都变高了。」", normal: "【短暂交流】你陪他练了一会儿就累了，苏新皓让你先休息，自己继续加练。气氛平淡但还算温暖。", bad: "【敷衍】你随便说了句「别太拼了」就走开了，苏新皓愣在原地，之后几天都没怎么主动找你说话。" } },
+            optionB: { member: "张峻豪", desc: "去休息室找张峻豪", texts: { good: "【兄弟夜话】你和张峻豪边吃边聊，他跟你吐槽今天rap课被老师批评了，你认真给他建议。他拍着你肩膀：「还是你最够义气！」", normal: "【普通聚餐】你们简单吃了点东西，聊了几句游戏，就各自回去了，关系不温不火。", bad: "【冷漠】你心不在焉地应付他，张峻豪察觉到你不想聊天，气氛尴尬，他找了个借口先走了。" } }
+        },
+        "苏新皓": {
+            sceneText: "今天训练状态不太好，你有点烦躁。这时朱志鑫拿着水走过来问你累不累，而张极拉着你去打篮球放松。你会选择？",
+            optionA: { member: "朱志鑫", desc: "留下来和朱志鑫聊天", texts: { good: "【交心时刻】你和朱志鑫坐在窗边聊了很多关于舞台的焦虑，他轻轻拍了拍你的背：「别给自己太大压力。」你心里暖暖的。", normal: "【客气寒暄】你简单说了几句就去忙别的了，朱志鑫点点头，没有多说什么。", bad: "【回避】你借口有事走开了，朱志鑫举着水的手慢慢放下，眼神有些失落。" } },
+            optionB: { member: "张极", desc: "和张极去打篮球", texts: { good: "【活力释放】你和张极在球场疯跑大笑，他把球传给你时说：「就该多出来活动！」你感觉心情好了很多。", normal: "【普通运动】你们随便投了几个篮就结束了，张极觉得不够尽兴，但也客气地告别。", bad: "【扫兴】你全程板着脸，张极渐渐没了兴致，草草结束各自离开。" } }
+        },
+        "张极": {
+            sceneText: "你正想找人玩，看到张泽禹在角落里安静听歌，左航在旁边研究新舞蹈。你想去逗谁？",
+            optionA: { member: "张泽禹", desc: "去打扰张泽禹", texts: { good: "【欢乐时光】你突然摘掉张泽禹一只耳机，他佯装生气追着你打，最后两人笑成一团。他说：「你真是我的开心果。」", normal: "【日常互动】你过去打了个招呼，张泽禹笑笑继续听歌，你觉得没意思就离开了。", bad: "【不耐烦】你一直在旁边捣乱，张泽禹皱着眉头走开了，留下你一个人尴尬。" } },
+            optionB: { member: "左航", desc: "去和左航一起练舞", texts: { good: "【舞担共鸣】你和左航battle了一段，默契十足，他给你竖大拇指：「你这段卡点绝了！」", normal: "【普通合练】你们各自练了一会儿，偶尔交流动作，关系平平。", bad: "【冷战】你嫌弃他动作不够帅，左航不服气地怼回来，两人不欢而散。" } }
+        },
+        "张泽禹": {
+            sceneText: "你正在写一段新旋律，张极跑过来要你陪他玩，张子墨则拿着吉他问你要不要合奏。你会？",
+            optionA: { member: "张极", desc: "陪张极玩", texts: { good: "【温暖包容】你放下笔记本和张极闹了一会儿，他开心地说：「你对我最好了！」你心里也觉得放松。", normal: "【迁就】你陪他几分钟就找借口回去写歌了，张极有点失望但没说什么。", bad: "【冷淡】你直接拒绝了他，张极委屈地离开，之后好几天都躲着你。" } },
+            optionB: { member: "张子墨", desc: "和张子墨合奏", texts: { good: "【音乐灵魂】你们合奏了一首原创demo，张子墨眼睛发亮：「你写的旋律太有感觉了！」你们约定以后多合作。", normal: "【普通交流】你们简单合了一遍，互相提了点意见，就各自练习了。", bad: "【不契合】你嫌他的和弦太老套，张子墨沉默地收起吉他走了。" } }
+        },
+        "左航": {
+            sceneText: "你刚想出一个搞笑的整蛊计划，发现邓佳鑫一个人坐在窗边发呆，张峻豪在走廊玩手机。你想找谁实施？",
+            optionA: { member: "邓佳鑫", desc: "去逗邓佳鑫", texts: { good: "【微妙破冰】你递给他一个鬼脸道具，邓佳鑫愣了一下，居然笑了出来。你突然觉得他笑起来挺好看。", normal: "【礼貌回应】邓佳鑫对你的恶作剧只是淡淡一笑，没有接话，气氛有点尴尬。", bad: "【更冷】邓佳鑫直接起身离开了，你愣在原地，关系似乎更僵了。" } },
+            optionB: { member: "张峻豪", desc: "去找张峻豪", texts: { good: "【搞怪搭档】你和张峻豪一拍即合，两人设计了一串整蛊动作，笑到肚子疼。他捶你一拳：「还是和你玩有意思！」", normal: "【普通玩笑】你们随便开了几句玩笑就各忙各的，没什么特别的。", bad: "【没默契】你的梗他完全get不到，两人面面相觑，你悻悻地走了。" } }
+        },
+        "邓佳鑫": {
+            sceneText: "你心情不太好，不想说话。这时左航在你旁边徘徊，童禹坤端了杯热牛奶走过来。你会？",
+            optionA: { member: "左航", desc: "等左航先开口", texts: { good: "【无声和解】左航犹豫了很久，最后在你旁边坐下，什么也没说，只是陪着你。你心里突然没那么难受了。", normal: "【擦肩而过】左航走来走去最终没过来，你也没叫他，两人就这样错过了。", bad: "【逃避】你起身离开，左航伸出的手僵在半空，眼神复杂。" } },
+            optionB: { member: "童禹坤", desc: "接受童禹坤的牛奶", texts: { good: "【温柔治愈】童禹坤把牛奶递给你，坐在你身边轻声说：「想哭就哭吧。」你终于忍不住靠在他肩上。", normal: "【礼貌安慰】你接过牛奶道谢，童禹坤拍拍你肩膀就走了，你感觉好了一点点。", bad: "【拒绝温暖】你推开牛奶说不用，童禹坤叹了口气，默默离开。" } }
+        },
+        "张子墨": {
+            sceneText: "你正在构思一首新歌，黄朔跑过来要你教他弹一段riff，张泽禹则拿着歌词本问你意见。你先回应谁？",
+            optionA: { member: "黄朔", desc: "先教黄朔", texts: { good: "【师徒默契】你手把手教黄朔指法，他学得很快，开心地说：「你教得比老师还清楚！」", normal: "【普通教学】你简单示范了一下就让他自己练，黄朔点点头，但还有些困惑。", bad: "【不耐烦】你觉得他太笨，语气重了些，黄朔低头离开，之后不太敢找你了。" } },
+            optionB: { member: "张泽禹", desc: "先看张泽禹的歌词", texts: { good: "【创作火花】你们讨论了半小时歌词修改，张泽禹眼睛发亮：「你这么一改，意境全出来了！」", normal: "【普通交流】你提了两句建议就去忙别的了，张泽禹若有所思地走了。", bad: "【敷衍】你看都没看就说「还行吧」，张泽禹尴尬地收起本子。" } }
+        },
+        "黄朔": {
+            sceneText: "你练舞又失误了，有点沮丧。张子墨默默放慢动作带你，余宇涵则大声喊你「别灰心，再来一次」。你想靠近谁？",
+            optionA: { member: "张子墨", desc: "跟张子墨学动作", texts: { good: "【救赎】张子墨一遍遍陪你抠动作，最后你终于顺下来了。他拍拍你：「你进步很快。」你鼻子一酸。", normal: "【普通指导】张子墨帮你纠正了几个点就去练自己的了，你勉强跟上。", bad: "【自卑逃避】你觉得不好意思，躲开他的帮助，张子墨欲言又止。" } },
+            optionB: { member: "余宇涵", desc: "回应余宇涵的鼓励", texts: { good: "【热血打气】余宇涵拉着你疯跑了一圈，大喊「失败算什么！」你被他感染，笑着继续练。", normal: "【普通安慰】你对他笑笑说「没事」，余宇涵挠挠头走了。", bad: "【自暴自弃】你根本不想理他，余宇涵尴尬地走开，之后也没再主动鼓励你。" } }
+        },
+        "张峻豪": {
+            sceneText: "你刚写了段新verse，想找个人听听。穆祉丞在吃零食，朱志鑫在练舞。你会先找谁？",
+            optionA: { member: "穆祉丞", desc: "找穆祉丞试听", texts: { good: "【竹马共情】穆祉丞听完你的verse，塞给你一包薯片：「太炸了！不过饿着肚子写词不好。」你笑了。", normal: "【普通反馈】他说「还行吧」，你有点失望，但也知道他不专业。", bad: "【被泼冷水】他说「这写的啥啊」，你脸色一沉，两人不欢而散。" } },
+            optionB: { member: "朱志鑫", desc: "找朱志鑫听demo", texts: { good: "【舞蹈与说唱】朱志鑫听完认真给你建议，还配合你的节奏即兴跳了一段。你们约定以后搞个合作舞台。", normal: "【平淡点评】他说「还不错」，你礼貌道谢，没有更多交流。", bad: "【被敷衍】他头都没抬说「在忙」，你自讨没趣地走了。" } }
+        },
+        "穆祉丞": {
+            sceneText: "你抱着一堆零食，想找人分享。张峻豪在角落里练rap，苏新皓在检查训练视频。你会去找谁？",
+            optionA: { member: "张峻豪", desc: "把零食分给张峻豪", texts: { good: "【竹马投喂】张峻豪嘴上说「不要」，身体却很诚实地接过薯片。你得意地笑：「明明就想吃。」", normal: "【普通分享】他拿了一点说谢谢，继续练rap，你感觉有点冷淡。", bad: "【被拒绝】他说「别烦我」，你气鼓鼓地抱着零食走了。" } },
+            optionB: { member: "苏新皓", desc: "把零食分给苏新皓", texts: { good: "【意外温情】苏新皓愣了一下，接过零食笑着说：「你怎么知道我爱吃这个？」你们边吃边聊，关系亲近不少。", normal: "【客气】苏新皓礼貌拿了一块，然后继续忙，你觉得有些无趣。", bad: "【被婉拒】他说「谢谢，我不饿」，你讪讪地离开了。" } }
+        },
+        "余宇涵": {
+            sceneText: "你刚帮工作人员搬完道具，累并快乐着。童禹坤喊你去便利店，黄朔则问你晚上要不要一起打游戏。你会？",
+            optionA: { member: "童禹坤", desc: "和童禹坤去便利店", texts: { good: "【旧梦重温】你们像以前一样买冰棍分着吃，童禹坤说：「还是和你一起最自在。」你眼眶有点热。", normal: "【普通同行】你们买了东西就回宿舍了，没怎么聊天。", bad: "【疏远】你拒绝了，说想一个人待会儿，童禹坤眼神黯淡地走了。" } },
+            optionB: { member: "黄朔", desc: "和黄朔打游戏", texts: { good: "【游戏搭子】你们组队狂赢，黄朔大喊「你太牛了！」你得意地笑。之后他经常拉你一起玩。", normal: "【普通队友】你们玩了几局，有输有赢，互道晚安就睡了。", bad: "【坑队友】你疯狂送人头，黄朔忍不住吐槽，两人不欢而散。" } }
+        },
+        "童禹坤": {
+            sceneText: "你正在安慰一个低年级的练习生，看到他情绪好转后，你松了口气。这时余宇涵朝你招手，邓佳鑫在旁边安静地看着你。你会先走向谁？",
+            optionA: { member: "余宇涵", desc: "走向余宇涵", texts: { good: "【默契】余宇涵笑嘻嘻地说：「你真是个善良的人。」你捶他一拳：「少贫。」两人笑闹着走远。", normal: "【普通寒暄】你过去打了个招呼，聊了几句就分开了。", bad: "【心不在焉】你心不在焉地回应，余宇涵察觉到你不想聊，识趣地走了。" } },
+            optionB: { member: "邓佳鑫", desc: "走向邓佳鑫", texts: { good: "【安静陪伴】你在邓佳鑫旁边坐下，什么都没说，就静静待着。他后来轻轻说了句：「谢谢你。」", normal: "【短暂交集】你问他「还好吗」，他点头，然后你们就沉默了。", bad: "【自讨没趣】你热情地找他说话，他却淡淡回应，你尴尬地离开了。" } }
+        }
+    };
+
+    // 普通剧情（每位成员精简版）
+    const normalTexts = {};
+    members.forEach(m => {
+        normalTexts[m.name] = {
+            good: `你和${m.name}互相鼓励，关系亲近了许多。`,
+            normal: `你们简单交流了几句。`,
+            bad: `气氛有点尴尬，对方似乎不太开心。`
+        };
+    });
+    // 个性化补充
+    normalTexts["朱志鑫"] = { good: "你主动坐在他身旁，静静听他聊舞台的得与失。朱志鑫微微笑了：「和你聊天很安心。」", normal: "你简单夸了一句「跳得真好」，他礼貌点头。", bad: "你无视他的疲惫径直走过，朱志鑫眼神暗淡。" };
+    normalTexts["苏新皓"] = { good: "你认真模仿他的每个动作，苏新皓眼里闪过一丝惊喜：「你很有天赋。」", normal: "你客气道谢就转身离开。", bad: "你敷衍两句开始玩手机，苏新皓默默走开。" };
+    normalTexts["张极"] = { good: "你和他一起疯闹，张极笑着揽住你肩膀：「果然跟你最合拍！」", normal: "你无奈地笑笑，张极觉得有点无趣。", bad: "你冷下脸让他别烦你，张极尴尬地离开了。" };
+    normalTexts["张泽禹"] = { good: "你们聊了很久的音乐，张泽禹认真注视着你：「和你聊天很舒服。」", normal: "你礼貌接过饮料道谢后离开。", bad: "你拒绝饮料转身就走，张泽禹眼神落寞。" };
+    normalTexts["左航"] = { good: "你被他的冷笑话逗得前仰后合，左航得意挑眉：「我就知道你懂！」", normal: "你礼节性地哈哈两声，左航挠挠头。", bad: "你面无表情走开，左航的梗冷掉了。" };
+    normalTexts["邓佳鑫"] = { good: "你温柔回应他的关心，邓佳鑫轻声说：「谢谢你愿意听我说。」", normal: "你简单应付了几句，邓佳鑫识趣地戴上耳机。", bad: "你烦躁地拒绝聊天，邓佳鑫安静地离开了。" };
+    normalTexts["张子墨"] = { good: "你陪他一起练到凌晨，张子墨擦着汗对你笑：「有你在真好。」", normal: "你陪了一小会儿就离开，张子墨点点头。", bad: "你找借口匆忙离开，张子墨没说什么。" };
+    normalTexts["黄朔"] = { good: "你认真帮他分析动作问题，黄朔眼睛亮晶晶的：「下次也一起练吧！」", normal: "你随口鼓励「加油」，黄朔笑了笑。", bad: "你敷衍点头就溜了，黄朔咬咬嘴唇。" };
+    normalTexts["张峻豪"] = { good: "你们越玩越high，freestyle炸翻全场，张峻豪竖起拇指：「兄弟，你才是懂hiphop的！」", normal: "你随便接了两句，张峻豪觉得不够尽兴。", bad: "你完全拒绝，张峻豪撇撇嘴：「扫兴。」" };
+    normalTexts["穆祉丞"] = { good: "你陪他边吃边聊，穆祉丞兴奋地分你一半零食：「你是我最好的零食搭子！」", normal: "你尝了一口就还给他，穆祉丞眨眨眼。", bad: "你说自己不饿，穆祉丞嘟囔着抱着零食走开。" };
+    normalTexts["余宇涵"] = { good: "你们边走边聊，买了好多零食，余宇涵嬉笑：「跟你一起逛最开心了！」", normal: "你陪他买完东西就分开，余宇涵挥挥手。", bad: "你以忙为借口拒绝，余宇涵耸耸肩：「好吧…」" };
+    normalTexts["童禹坤"] = { good: "你们谈到了未来的梦想，童禹坤温柔地看着你：「和你分享这些，感觉特别踏实。」", normal: "你和他闲聊了几句日常，童禹坤笑笑。", bad: "你没什么聊天欲望，童禹坤轻轻叹了口气走开了。" };
+
+    // CP剧情（正向顺序，已删除前缀标签）
+    const cpEventTexts = {
+        "朱志鑫-苏新皓": { good: "【双星羁绊】苏新皓默契地朝你伸出手，你们即兴完成了一段双人舞。他低声说：「还是和你跳最舒服。」", normal: "【日常博弈】你们简单合练了几个动作，彼此心照不宣。", bad: "【隔阂】你故意避开他的配合，苏新皓愣了愣，沉默地离开。" },
+        "张极-张泽禹": { good: "【双向奔赴】张泽禹笑着递给你一瓶水，你自然地接过，两人相视一笑。", normal: "【温和日常】你们简单寒暄后各自忙碌。", bad: "【疏离】你无视他分享的新旋律，张泽禹眼神黯淡。" },
+        "张峻豪-穆祉丞": { good: "【竹马复燃】穆祉丞把珍藏的零食硬塞给你，张峻豪别扭地说了句「谢了」，耳朵红了。", normal: "【旧日余温】你们简单回忆了小时候的事，气氛客气。", bad: "【渐行渐远】你躲开他的视线，穆祉丞的手慢慢垂下。" },
+        "黄朔-张子墨": { good: "【吊桥效应】张子墨安静地帮你纠正音准，你突然觉得心里暖暖的，他弯起眼睛笑了。", normal: "【队友情】你们一起练习了半小时，互相鼓励了几句。", bad: "【隔阂】你拒绝了他的帮助，张子墨垂下头走远。" },
+        "左航-邓佳鑫": { good: "【阴间美学破冰】邓佳鑫难得主动开口问你最近心情，左航别扭但认真回答，两人聊了很久。", normal: "【礼貌距离】你们擦肩而过时礼节性点头。", bad: "【双向逃离】你一看到他就转身绕路，邓佳鑫假装没看见。" },
+        "余宇涵-童禹坤": { good: "【暮然回首】童禹坤拉着你去便利店，像从前那样分吃一根冰棍，他笑着说：「还是和你在一起自在。」", normal: "【普通老友】你们简单聊了几句近况。", bad: "【兰因絮果】你拒绝了他的邀约，童禹坤勉强笑笑，独自离开。" }
+    };
+
+    // CP结局（已删除前缀标签）
+    const cpEndings = {
+        "朱志鑫-苏新皓": { good: "【帝后结局】你们成为彼此最无可替代的搭档，双人舞台引爆全网。", normal: "【平淡共生】维持着客气又熟悉的队友关系，偶尔合作。", bad: "【渐行渐远】裂缝无法弥补，最终两人形同陌路。" },
+        "张极-张泽禹": { good: "【双向奔赴】你们的合唱视频火出圈，私底下也越来越黏。", normal: "【细水长流】偶尔互动，不浓不淡。", bad: "【离散】渐渐失去分享欲，连招呼都变得公式化。" },
+        "张峻豪-穆祉丞": { good: "【竹马归途】历经风波后反而更懂彼此，他递零食给你，你自然地接过来。", normal: "【回不去的曾经】偶尔怀念童年，但都知道回不去了。", bad: "【断线风筝】你再也没有主动找他，他也不再回头。" },
+        "黄朔-张子墨": { good: "【限定救赎】即使后来不同队，你们依然会偷偷给彼此加油。", normal: "【温暖过客】曾经互相温暖过，但最终各自忙碌。", bad: "【遗憾散场】替身与救赎的故事没有圆满。" },
+        "左航-邓佳鑫": { good: "【世纪破冰】某次深夜谈话后，你们终于不再逃避，别扭但真实地和解了。", normal: "【谨慎同行】仍然会绕路，但偶尔敢在镜头前说一句「他挺好的」。", bad: "【永不相交】直到毕业你们都没有再说过一句话。" },
+        "余宇涵-童禹坤": { good: "【暮然回首】毕业那天他拍了拍你的肩：「以后常联系。」你用力点头。", normal: "【流年遗憾】明明在一个公司，却很少再单独约着去便利店。", bad: "【形同虚设】你们变成了列表里永远不会点开对话框的人。" }
+    };
+
+    const cpOrder = [["朱志鑫","苏新皓"],["张极","张泽禹"],["张峻豪","穆祉丞"],["黄朔","张子墨"],["左航","邓佳鑫"],["余宇涵","童禹坤"]];
+    function isForwardCp(pn, tn) { return cpOrder.some(pair => pair[0] === pn && pair[1] === tn); }
+
+    function getInteractionText(playerObj, targetObj, choiceType, fromChoice = false, opt = null) {
+        if (fromChoice && opt && opt.texts[choiceType]) return opt.texts[choiceType];
+        if (isForwardCp(playerObj.name, targetObj.name)) {
+            const key = `${playerObj.name}-${targetObj.name}`;
+            if (cpEventTexts[key] && cpEventTexts[key][choiceType]) return cpEventTexts[key][choiceType];
+        }
+        if (normalTexts[targetObj.name] && normalTexts[targetObj.name][choiceType]) return normalTexts[targetObj.name][choiceType];
+        const fallback = { good: "对方开心起来。", normal: "你们普通寒暄。", bad: "对方有点失落。" };
+        return fallback[choiceType];
+    }
+
+    function getEndingText(playerObj, targetObj, val, isCp) {
+        let level = val >= 10 ? "good" : (val >= 0 ? "normal" : "bad");
+        if (isCp) {
+            const key = `${playerObj.name}-${targetObj.name}`;
+            if (cpEndings[key] && cpEndings[key][level]) return cpEndings[key][level];
+        }
+        if (level === "good") return `⭐ 普通结局·挚友 ⭐\n你和${targetObj.name}成了彼此信赖的伙伴。`;
+        if (level === "normal") return `🍃 普通结局·相识 🍃\n你和${targetObj.name}保持着普通关系。`;
+        return `💔 普通结局·疏离 💔\n你们渐渐不再说话。`;
+    }
+
+    function updateUIForMember(member, asPlayer = false) {
+        const img = document.getElementById("character");
+        if (img) { img.src = member.image; img.style.display = "block"; }
+        document.getElementById("name").innerText = asPlayer ? `✨ 你扮演：${member.name}` : member.name;
+    }
+
+    function startGame() {
+        document.getElementById("封面").style.display = "none";
+        const charImg = document.getElementById("character");
+        charImg.style.display = "block";
+        const randomIndex = Math.floor(Math.random() * members.length);
+        player = { ...members[randomIndex] };
+        members.forEach(m => relations[m.name] = 0);
+        relations[player.name] = 0;
+        updateUIForMember(player, true);
+        document.getElementById("story").innerHTML = player.intro + "\n\n✨ 你将作为 " + player.name + " 开始旅程。";
+        document.getElementById("status").innerHTML = "💖 当前羁绊值：——";
+        const btnArea = document.getElementById("buttonArea");
+        btnArea.innerHTML = `<button onclick="nextEvent()">✨ 继续剧情 ✨</button>`;
+        gameStage = "meeting";
+    }
+
+    function nextEvent() {
+        if (choiceEvents[player.name] && Math.random() < 0.6) showChoiceEvent();
+        else meetMember();
+    }
+
+    function showChoiceEvent() {
+        const ev = choiceEvents[player.name];
+        document.getElementById("story").innerHTML = ev.sceneText;
+        const btnArea = document.getElementById("buttonArea");
+        btnArea.innerHTML = `<button onclick="pickChoice('A')">👉 ${ev.optionA.desc}</button><button onclick="pickChoice('B')">👉 ${ev.optionB.desc}</button>`;
+        gameStage = "choosingChoice";
+    }
+
+    function pickChoice(optKey) {
+        const ev = choiceEvents[player.name];
+        const selected = optKey === 'A' ? ev.optionA : ev.optionB;
+        selectedChoiceMember = selected.member;
+        currentChoiceOption = selected;
+        isFromChoice = true;
+        const targetMember = members.find(m => m.name === selectedChoiceMember);
+        if (targetMember) target = { ...targetMember };
+        else return;
+        updateUIForMember(target, false);
+        document.getElementById("story").innerHTML = `你决定${selected.desc}。接下来你会如何互动？`;
+        const btnArea = document.getElementById("buttonArea");
+        btnArea.innerHTML = `<button onclick="proceedToInteraction('good')">💞 主动互动</button><button onclick="proceedToInteraction('normal')">🤝 普通回应</button><button onclick="proceedToInteraction('bad')">😶 敷衍离开</button>`;
+        gameStage = "interactionAfterChoice";
+    }
+
+    function proceedToInteraction(choiceType) {
+        if (gameStage !== "interactionAfterChoice") return;
+        const delta = choiceType === 'good' ? 10 : (choiceType === 'normal' ? 3 : -5);
+        relations[target.name] += delta;
+        const txt = getInteractionText(player, target, choiceType, true, currentChoiceOption);
+        document.getElementById("story").innerHTML = txt;
+        document.getElementById("status").innerHTML = `💖 ${target.name} 羁绊值：${relations[target.name]} (${delta>0?`+${delta}`:delta})`;
+        const btnArea = document.getElementById("buttonArea");
+        btnArea.innerHTML = `<button onclick="showEnding()">📖 见证结局</button>`;
+        gameStage = "ending";
+    }
+
+    function meetMember() {
+        const others = members.filter(m => m.name !== player.name);
+        const randomTarget = others[Math.floor(Math.random() * others.length)];
+        target = { ...randomTarget };
+        isFromChoice = false;
+        currentChoiceOption = null;
+        updateUIForMember(target, false);
+        document.getElementById("story").innerHTML = `你在练习室遇见了 ${target.name} · ${target.personality}\n\n「${target.intro}」`;
+        const btnArea = document.getElementById("buttonArea");
+        btnArea.innerHTML = `<button onclick="makeNormalChoice('good')">💞 主动互动</button><button onclick="makeNormalChoice('normal')">🤝 普通回应</button><button onclick="makeNormalChoice('bad')">😶 敷衍离开</button>`;
+        gameStage = "choosing";
+    }
+
+    function makeNormalChoice(choiceType) {
+        if (gameStage !== "choosing") return;
+        const delta = choiceType === 'good' ? 10 : (choiceType === 'normal' ? 3 : -5);
+        relations[target.name] += delta;
+        const txt = getInteractionText(player, target, choiceType, false);
+        document.getElementById("story").innerHTML = txt;
+        document.getElementById("status").innerHTML = `💖 ${target.name} 羁绊值：${relations[target.name]} (${delta>0?`+${delta}`:delta})`;
+        const btnArea = document.getElementById("buttonArea");
+        btnArea.innerHTML = `<button onclick="showEnding()">📖 见证结局</button>`;
+        gameStage = "ending";
+    }
+
+    function showEnding() {
+        const finalVal = relations[target.name];
+        const isCp = isForwardCp(player.name, target.name);
+        const endingText = getEndingText(player, target, finalVal, isCp);
+        document.getElementById("story").innerHTML = `<strong>✨ 结局 ✨</strong><br><br>${endingText}`;
+        document.getElementById("status").innerHTML = `💖 最终羁绊值：${finalVal}`;
+        const btnArea = document.getElementById("buttonArea");
+        btnArea.innerHTML = `<button onclick="location.reload()">🔄 重新开始</button>`;
+        gameStage = "finished";
+    }
+
+    window.onload = () => {
+        document.getElementById("封面").style.display = "block";
+        document.getElementById("character").style.display = "none";
+        document.getElementById("buttonArea").innerHTML = `<button onclick="startGame()">🎭 开始游戏</button>`;
+    };
+</script>
+</body>
+</html>
